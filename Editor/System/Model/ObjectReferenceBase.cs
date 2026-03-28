@@ -162,10 +162,18 @@ namespace UnityEngine.AssetGraph {
     }
 
     [System.Serializable]
+#if UNITY_6000_0_OR_NEWER
+    public class PhysicMaterialReference : ObjectReferenceBase<PhysicsMaterial> {
+#else
     public class PhysicMaterialReference : ObjectReferenceBase<PhysicMaterial> {
+#endif
         public PhysicMaterialReference() : base() {}
         public PhysicMaterialReference(PhysicMaterialReference r): base(r) {}
+#if UNITY_6000_0_OR_NEWER
+        public PhysicMaterialReference(PhysicsMaterial obj) : base(obj) {}
+#else
         public PhysicMaterialReference(PhysicMaterial obj) : base(obj) {}
+#endif
     }
 
     [System.Serializable]
@@ -224,4 +232,3 @@ namespace UnityEngine.AssetGraph {
         public AvatarMaskReference(AvatarMask obj) : base(obj) {}
     }
 }
-    

@@ -35,7 +35,11 @@ namespace UnityEngine.AssetGraph {
             {"Animator Override Controller", typeof(AnimatorOverrideController)},
             {"Avatar Mask", typeof(AvatarMask)},
             {"Custom Font", typeof(Font)},
+#if UNITY_6000_0_OR_NEWER
+            {"Physic Material", typeof(PhysicsMaterial)},
+#else
             {"Physic Material", typeof(PhysicMaterial)},
+#endif
             {"Physic Material 2D", typeof(PhysicsMaterial2D)},
             {"Shader", typeof(Shader)},
             {"Material", typeof(Material)},
