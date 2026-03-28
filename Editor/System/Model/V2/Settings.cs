@@ -183,7 +183,9 @@ namespace UnityEngine.AssetGraph.DataModel.Version2 {
             new ToggleOption<BuildOptions>("Connect To Host", BuildOptions.ConnectToHost),
             new ToggleOption<BuildOptions>("Connect With Profiler", BuildOptions.ConnectWithProfiler),
             new ToggleOption<BuildOptions>("Development Build", BuildOptions.Development),
-            new ToggleOption<BuildOptions>("Enable Headless Mode", BuildOptions.EnableHeadlessMode),
+#if !UNITY_2021_2_OR_NEWER
+	        new ToggleOption<BuildOptions>("Enable Headless Mode", BuildOptions.EnableHeadlessMode),
+#endif
             new ToggleOption<BuildOptions>("Force Enable Assertions", BuildOptions.ForceEnableAssertions),
             new ToggleOption<BuildOptions>("Install In Build Folder", BuildOptions.InstallInBuildFolder),
             new ToggleOption<BuildOptions>("Show Built Player", BuildOptions.ShowBuiltPlayer),
