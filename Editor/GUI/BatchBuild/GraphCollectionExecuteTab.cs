@@ -8,6 +8,10 @@ using System.Collections.Generic;
 
 using Model=UnityEngine.AssetGraph.DataModel.Version2;
 
+#if UNITY_6000_2_OR_NEWER
+using TreeViewState = UnityEditor.IMGUI.Controls.TreeViewState<int>;
+#endif
+
 namespace UnityEngine.AssetGraph {
     [System.Serializable]
     internal class GraphCollectionExecuteTab 

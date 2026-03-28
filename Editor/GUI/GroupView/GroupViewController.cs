@@ -10,6 +10,10 @@ using Model=UnityEngine.AssetGraph.DataModel.Version2;
 using UnityEditor.AddressableAssets;
 #endif
 
+#if UNITY_6000_2_OR_NEWER
+using TreeViewState = UnityEditor.IMGUI.Controls.TreeViewState<int>;
+#endif
+
 namespace UnityEngine.AssetGraph {
 
     [Serializable]
