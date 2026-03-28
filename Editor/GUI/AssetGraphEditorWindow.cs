@@ -651,9 +651,16 @@ namespace UnityEngine.AssetGraph
         }
 
         [UnityEditor.Callbacks.OnOpenAsset ()]
+#if UNITY_6000_4_OR_NEWER
+        public static bool OnOpenAsset (EntityId entityId, int line)
+        {
+            var graph = EditorUtility.EntityIdToObject (entityId) as Model.ConfigGraph;
+
+#else
         public static bool OnOpenAsset (int instanceID, int line)
         {
             var graph = EditorUtility.InstanceIDToObject (instanceID) as Model.ConfigGraph;
+#endif
             if (graph != null) {
                 var window = GetWindow<AssetGraphEditorWindow> ();
                 window.OpenGraph (graph);

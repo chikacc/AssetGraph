@@ -81,7 +81,11 @@ namespace UnityEngine.AssetGraph {
                 if (preview == null)
                 {
                     if (obj != null) {
+#if UNITY_6000_4_OR_NEWER
+                        bool isLoadingAssetPreview = AssetPreview.IsLoadingAssetPreview (obj.GetEntityId ());
+#else
                         bool isLoadingAssetPreview = AssetPreview.IsLoadingAssetPreview (obj.GetInstanceID ());
+#endif
                         if (isLoadingAssetPreview) {
                             w.Repaint ();
                         }
